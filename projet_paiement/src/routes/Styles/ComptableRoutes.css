@@ -1,0 +1,392 @@
+/* ComptableRoutes.css */
+/* Modern ComptableRoutes.css - Black & White Theme */
+.comptable-app-layout {
+  min-height: 100vh;
+  background: #ffffff;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+}
+
+.comptable-dark-theme.comptable-app-layout {
+  background: #000000;
+}
+
+.comptable-sidebar {
+  width: 300px;
+  height: 100vh;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-right: 2px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.comptable-dark-theme .comptable-sidebar {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  border-right-color: #333333;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.comptable-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #000000, #333333);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.comptable-sidebar:hover::before {
+  transform: scaleX(1);
+}
+
+.comptable-dark-theme .comptable-sidebar::before {
+  background: linear-gradient(90deg, #ffffff, #cccccc);
+}
+
+.comptable-sidebar.collapsed {
+  width: 80px;
+}
+
+.comptable-sidebar-header {
+  min-height: 90px;
+  padding: 1.5rem;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: inherit;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.comptable-dark-theme .comptable-sidebar-header {
+  border-bottom-color: #333333;
+}
+
+.comptable-sidebar-nav {
+  flex: 1;
+  padding: 1rem 0.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove scrollbar completely */
+.comptable-sidebar-nav {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.comptable-sidebar-nav::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.comptable-sidebar-item {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.25rem 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+}
+
+.comptable-sidebar-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(to bottom, #000000, #333333);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+.comptable-dark-theme .comptable-sidebar-item::before {
+  background: linear-gradient(to bottom, #ffffff, #cccccc);
+}
+
+.comptable-sidebar-item:hover {
+  background: #000000;
+  color: #ffffff !important;
+  transform: translateX(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-color: #000000;
+}
+
+.comptable-dark-theme .comptable-sidebar-item:hover {
+  background: #ffffff;
+  color: #000000 !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+}
+
+.comptable-sidebar-item:hover::before {
+  transform: scaleY(1);
+}
+
+.comptable-sidebar-item.active {
+  background: #000000;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  border-color: #000000;
+}
+
+.comptable-sidebar-item.active::before {
+  transform: scaleY(1);
+}
+
+.comptable-dark-theme .comptable-sidebar-item.active {
+  background: #ffffff;
+  color: #000000 !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+.comptable-sidebar-item .comptable-icon {
+  width: 24px;
+  text-align: center;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.comptable-sidebar-item:hover .comptable-icon {
+  transform: scale(1.1);
+}
+
+.comptable-sidebar-item .comptable-label {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comptable-sidebar.collapsed .comptable-sidebar-item .comptable-label {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-10px);
+  width: 0;
+}
+
+.comptable-sidebar.collapsed .comptable-sidebar-item {
+  padding: 1rem;
+  justify-content: center;
+}
+
+.comptable-sidebar.collapsed .comptable-sidebar-item .comptable-icon {
+  margin: 0;
+  transform: scale(1.1);
+}
+
+/* Tooltip for collapsed state */
+.comptable-sidebar-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
+  background: #000000;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1000;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.comptable-dark-theme .comptable-sidebar-item::after {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.comptable-sidebar.collapsed .comptable-sidebar-item:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(12px);
+}
+
+.comptable-main-content {
+  flex: 1;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  background: inherit;
+  position: relative;
+  margin-left: 300px;
+  min-height: 100vh;
+}
+
+.comptable-main-content.sidebar-collapsed {
+  margin-left: 80px;
+}
+
+/* Enhanced Dark Theme */
+.comptable-dark-theme .comptable-sidebar-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.comptable-dark-theme .border-bottom,
+.comptable-dark-theme .border-top {
+  border-color: #333333 !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .comptable-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .comptable-dark-theme .comptable-sidebar {
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.4);
+  }
+  
+  .comptable-sidebar:not(.collapsed) {
+    transform: translateX(0);
+  }
+  
+  .comptable-sidebar.collapsed {
+    width: 80px;
+    transform: translateX(-100%);
+  }
+  
+  .comptable-main-content {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+  
+  .comptable-main-content.sidebar-collapsed {
+    margin-left: 0 !important;
+  }
+  
+  /* Mobile backdrop */
+  .comptable-sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .comptable-sidebar-backdrop.mobile-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Content Animation */
+.comptable-main-content > * {
+  animation: comptableFadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes comptableFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading States */
+.comptable-sidebar-item.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.comptable-sidebar-item.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: comptableLoading 1.5s infinite;
+}
+
+@keyframes comptableLoading {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Ensure sidebar content doesn't overflow */
+.comptable-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.comptable-sidebar-footer {
+  flex-shrink: 0;
+  padding: 1rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.comptable-dark-theme .comptable-sidebar-footer {
+  border-top-color: #333333;
+}
+
+/* Perfect scroll prevention */
+.comptable-sidebar,
+.comptable-sidebar * {
+  box-sizing: border-box;
+}
+
+.comptable-sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Ensure items fit without scrolling */
+.comptable-sidebar-item {
+  min-height: 56px;
+  max-height: 56px;
+}

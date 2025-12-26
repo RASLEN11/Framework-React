@@ -1,0 +1,187 @@
+/* Comptable Settings.css */
+/* Add these new styles to your existing Settings.css */
+
+/* Accounting Features */
+.accounting-features {
+  background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-top: 2rem;
+  border: 2px solid #f0f0f0;
+}
+
+.dark-theme .accounting-features {
+  background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%);
+  border-color: #333333;
+}
+
+.accounting-features h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 1.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dark-theme .accounting-features h4 {
+  color: #ffffff;
+}
+
+.feature-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.feature-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.dark-theme .feature-toggle {
+  background: #1a1a1a;
+  border-color: #333333;
+}
+
+.feature-toggle:hover {
+  border-color: #000000;
+  transform: translateY(-2px);
+}
+
+.dark-theme .feature-toggle:hover {
+  border-color: #ffffff;
+}
+
+.feature-toggle span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.dark-theme .feature-toggle span {
+  color: #ffffff;
+}
+
+/* Small Toggle Switch */
+.toggle-switch.small {
+  width: 50px;
+  height: 26px;
+}
+
+.toggle-switch.small .toggle-slider {
+  height: 22px;
+}
+
+.toggle-switch.small .toggle-slider:before {
+  height: 18px;
+  width: 18px;
+}
+
+.toggle-switch.small input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* Form Textarea */
+.form-textarea {
+  padding: 1rem 1.25rem;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-weight: 500;
+  resize: vertical;
+  min-height: 100px;
+  width: 100%;
+}
+
+.dark-theme .form-textarea {
+  background: #2a2a2a;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.dark-theme .form-textarea:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Form Select */
+.form-group select {
+  padding: 1rem 1.25rem;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark-theme .form-group select {
+  background: #2a2a2a;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.dark-theme .form-group select:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Additional Settings Sections */
+.settings-section {
+  margin-bottom: 3rem;
+}
+
+.settings-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Enhanced Form Grid for Accounting */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Responsive Adjustments for Accounting Settings */
+@media (max-width: 768px) {
+  .feature-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .accounting-features {
+    padding: 1.5rem;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

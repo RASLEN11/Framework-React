@@ -1,0 +1,832 @@
+/* Locations Page Base Styles - Scoped to Locations component */
+.cofat-locations-page {
+  color: var(--text-color);
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.cofat-locations-hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+  position: relative;
+}
+
+.cofat-locations-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--hero-bg-color);
+  z-index: var(--z-below);
+}
+
+.cofat-locations-hero-content {
+  position: relative;
+  z-index: var(--z-above);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  text-align: center;
+}
+
+.cofat-locations-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--glass-bg);
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--glass-border);
+  margin-bottom: var(--spacing-xl);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  transition: all var(--transition-normal);
+}
+
+.cofat-locations-hero-badge:hover {
+  background: var(--card-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-locations-hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-locations-hero-subtitle {
+  font-size: 1.375rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.cofat-locations-hero-actions {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.cofat-locations-hero-scroll {
+  position: absolute;
+  bottom: var(--spacing-xl);
+  color: var(--text-color);
+  font-size: 1.75rem;
+  animation: cofat-bounce 1.5s infinite;
+  cursor: pointer;
+  z-index: var(--z-above);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes cofat-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Section Titles */
+.cofat-locations-section-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.cofat-locations-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.text-center .cofat-locations-section-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cofat-locations-section-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: var(--spacing-lg) auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+/* Stats Section */
+.cofat-locations-stats {
+  background-color: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-locations-stat-card {
+  padding: var(--spacing-xl);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-normal);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.cofat-locations-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-locations-stat-card:hover::before {
+  left: 100%;
+}
+
+.cofat-locations-stat-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 40px var(--shadow-color-medium);
+  transform: translateY(-5px);
+}
+
+.cofat-locations-stat-icon {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: var(--spacing-md);
+  transition: color var(--transition-normal);
+}
+
+.cofat-locations-stat-card:hover .cofat-locations-stat-icon {
+  color: var(--secondary-color);
+}
+
+.cofat-locations-stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  transition: color var(--transition-normal);
+}
+
+.cofat-locations-stat-card:hover .cofat-locations-stat-number {
+  color: var(--accent-color);
+}
+
+.cofat-locations-stat-label {
+  font-size: 0.95rem;
+  color: var(--text-color-muted);
+  font-weight: 500;
+}
+
+/* Map Section */
+.cofat-locations-map-section {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-locations-map-container {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 40px var(--shadow-color);
+  transition: transform var(--transition-normal);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cofat-locations-map-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px var(--shadow-color-medium);
+}
+
+.cofat-locations-map-placeholder {
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(135deg, var(--bg-color) 0%, var(--card-bg) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cofat-locations-map-content {
+  text-align: center;
+  color: var(--text-color);
+  padding: var(--spacing-xl);
+  z-index: var(--z-base);
+  position: relative;
+}
+
+.cofat-locations-map-content svg {
+  margin-bottom: var(--spacing-md);
+  color: var(--primary-color);
+  opacity: 0.8;
+}
+
+.cofat-locations-map-content h4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.cofat-locations-map-content p {
+  color: var(--text-color-muted);
+  font-size: 1rem;
+}
+
+.cofat-locations-map-markers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.cofat-locations-marker {
+  position: absolute;
+  font-size: 2.5rem;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  z-index: var(--z-above);
+}
+
+.cofat-locations-marker::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  z-index: var(--z-above);
+}
+
+.cofat-locations-marker:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.cofat-locations-marker-tunisia {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cofat-locations-marker-morocco {
+  top: 45%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+}
+
+.cofat-locations-marker-romania {
+  top: 35%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+}
+
+/* Locations Grid Section */
+.cofat-locations-grid-section {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-locations-feature-card {
+  background: var(--card-bg);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  height: 100%;
+  transition: all var(--transition-normal);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-locations-feature-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-locations-feature-card:hover::after {
+  left: 100%;
+}
+
+.cofat-locations-feature-card:hover {
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+  transform: translateY(-8px);
+}
+
+.cofat-locations-feature-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--btn-bg-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xl);
+  font-size: 2rem;
+  color: var(--btn-text-color);
+  transition: all var(--transition-normal);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-locations-feature-card:hover .cofat-locations-feature-icon {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-locations-feature-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-locations-feature-description {
+  color: var(--text-color-muted);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-locations-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.cofat-locations-features li {
+  display: flex;
+  align-items: flex-start;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-locations-feature-check {
+  color: var(--success-color);
+  font-size: 1rem;
+  margin-right: var(--spacing-sm);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+/* CTA Section */
+.cofat-locations-cta {
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+}
+
+.cofat-locations-cta-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-3xl);
+  background: var(--glass-bg);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.cofat-locations-cta h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-locations-cta-lead {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-2xl);
+  line-height: 1.6;
+}
+
+.cofat-locations-cta-buttons {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Locations buttons - Updated to match App.css system */
+.cofat-locations-page .cofat-locations-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-locations-page .cofat-locations-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cofat-locations-page .cofat-locations-btn:hover::after {
+  left: 100%;
+}
+
+.cofat-locations-page .cofat-locations-btn-primary {
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-color) !important;
+  border: none;
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-locations-page .cofat-locations-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--shadow-color-medium);
+  filter: brightness(1.1);
+}
+
+.cofat-locations-page .cofat-locations-btn-secondary {
+  background: var(--btn-bg-secondary);
+  color: var(--btn-text-secondary) !important;
+  border: 2px solid var(--btn-border-color);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.cofat-locations-page .cofat-locations-btn-secondary:hover {
+  background: var(--border-color);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-locations-page .cofat-locations-btn-outline {
+  background: transparent;
+  color: var(--text-color) !important;
+  border: 2px solid var(--btn-border-color);
+}
+
+.cofat-locations-page .cofat-locations-btn-outline:hover {
+  background: var(--bg-secondary);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .cofat-locations-hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .cofat-locations-map-placeholder {
+    height: 450px;
+  }
+  
+  .cofat-locations-cta-content {
+    padding: var(--spacing-2xl);
+  }
+  
+  .cofat-locations-cta h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .cofat-locations-hero-title {
+    font-size: 3rem;
+  }
+  
+  .cofat-locations-section-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-locations-stat-number {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-locations-feature-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-locations-map-placeholder {
+    height: 400px;
+  }
+  
+  .cofat-locations-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-locations-cta h2 {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-locations-cta-lead {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cofat-locations-hero {
+    min-height: 70vh;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .cofat-locations-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-locations-hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-locations-hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-locations-page .cofat-locations-btn {
+    min-width: 250px;
+  }
+  
+  .cofat-locations-section-title {
+    font-size: 2.25rem;
+    text-align: center;
+  }
+  
+  .cofat-locations-section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .cofat-locations-section-subtitle {
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  
+  .cofat-locations-map-placeholder {
+    height: 350px;
+  }
+  
+  .cofat-locations-map-content h4 {
+    font-size: 1.25rem;
+  }
+  
+  .cofat-locations-map-marker {
+    font-size: 2rem;
+  }
+  
+  .cofat-locations-testimonial-card {
+    padding: var(--spacing-xl);
+    margin: 0;
+  }
+  
+  .cofat-locations-testimonial-img {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .cofat-locations-quote-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-locations-testimonial-quote {
+    font-size: 1.0625rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-locations-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-locations-cta h2 {
+    font-size: 2rem;
+  }
+  
+  .cofat-locations-cta-lead {
+    font-size: 1.0625rem;
+  }
+  
+  .cofat-locations-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-locations-page .cofat-locations-btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-locations-hero-title {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-locations-hero-badge {
+    font-size: 0.8rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  
+  .cofat-locations-stat-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-locations-stat-number {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-locations-feature-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+  
+  .cofat-locations-feature-card h3 {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-locations-map-placeholder {
+    height: 300px;
+  }
+  
+  .cofat-locations-map-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-locations-map-content h4 {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-locations-map-content p {
+    font-size: 0.9rem;
+  }
+  
+  .cofat-locations-marker {
+    font-size: 2rem;
+  }
+  
+  .cofat-locations-testimonial-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-locations-testimonial-quote {
+    font-size: 1rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-locations-quote-icon {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-locations-cta-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-locations-cta h2 {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-locations-cta-lead {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .cofat-locations-page .cofat-locations-btn {
+    min-height: 52px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 0.95rem;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .cofat-locations-hero-scroll,
+  .cofat-locations-stat-card,
+  .cofat-locations-feature-card,
+  .cofat-locations-map-container,
+  .cofat-locations-marker,
+  .cofat-locations-testimonial-card,
+  .cofat-locations-page .cofat-locations-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .cofat-locations-page .cofat-locations-btn::after,
+  .cofat-locations-stat-card::before,
+  .cofat-locations-feature-card::after {
+    display: none;
+  }
+  
+  .cofat-locations-marker::after {
+    opacity: 0;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .cofat-locations-page .cofat-locations-btn::after,
+  .cofat-locations-stat-card::before,
+  .cofat-locations-feature-card::after {
+    display: none;
+  }
+  
+  .cofat-locations-marker::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: 120%;
+  }
+  
+  .cofat-locations-marker:hover::after {
+    transform: translateX(-50%);
+  }
+}

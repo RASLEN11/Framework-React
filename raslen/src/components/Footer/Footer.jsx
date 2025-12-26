@@ -1,10 +1,9 @@
-// src/components/Footer.jsx
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaInstagram, FaTiktok, FaFacebook, FaDiscord, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { useTheme } from '../../styles/theme'; // Fixed path
-import { useLanguage } from '../../styles/LanguageContext'; // Fixed path
+import { useTheme } from '../../styles/theme'; // Fixed relative path
+import { useLanguage } from '../../styles/LanguageContext'; // Fixed relative path
 import './Footer.css';
 
 const Footer = () => {
@@ -99,9 +98,9 @@ const Footer = () => {
     <motion.footer
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }} // Reduced margin for better detection
+      viewport={{ once: true, margin: "-50px" }}
       variants={containerVariants}
-      className={`footer footer-${theme}`}
+      className="footer"
     >
       <div className="footer-container">
         <div className="footer-grid">

@@ -1,0 +1,576 @@
+/* Footer Base Styles - Scoped to footer component only */
+.cofat-footer {
+  position: relative;
+  z-index: var(--z-above);
+  box-shadow: 0 -4px 20px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  margin: 15px 30px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background-color: var(--card-bg);
+  transition: all var(--transition-normal);
+}
+
+.cofat-footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.cofat-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Brand Section */
+.cofat-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cofat-footer-logo-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cofat-footer-brand-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cofat-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  transition: transform var(--transition-fast);
+}
+
+.cofat-footer-logo:hover {
+  transform: translateX(5px);
+}
+
+.cofat-footer-logo-icon {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px var(--shadow-color));
+  transition: transform var(--transition-fast);
+}
+
+.cofat-footer-logo:hover .cofat-footer-logo-icon {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.cofat-footer-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cofat-footer-title-main {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.cofat-footer-logo:hover .cofat-footer-title-main {
+  color: var(--secondary-color);
+}
+
+.cofat-footer-title-sub {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  letter-spacing: 1px;
+  margin: 0.1rem 0 0.2rem 0;
+  transition: color var(--transition-fast);
+}
+
+.cofat-footer-logo:hover .cofat-footer-title-sub {
+  color: var(--primary-color);
+}
+
+.cofat-footer-tagline {
+  font-size: 0.8rem;
+  color: var(--text-color-muted);
+  opacity: 0.8;
+  font-weight: 500;
+  margin: 0;
+}
+
+.cofat-footer-description {
+  color: var(--text-color-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Quality Badge */
+.cofat-footer-quality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-color);
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  max-width: fit-content;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.cofat-footer-quality-badge:hover {
+  background: var(--bg-secondary);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.cofat-footer-quality-badge .quality-badge-icon {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  transition: transform var(--transition-fast);
+}
+
+.cofat-footer-quality-badge:hover .quality-badge-icon {
+  transform: rotate(15deg);
+}
+
+/* Social Links */
+.cofat-footer-social {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cofat-footer-social-link {
+  color: var(--text-color-muted);
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-footer-social-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cofat-footer-social-link:hover::before {
+  left: 100%;
+}
+
+.cofat-footer-social-link:hover {
+  color: var(--primary-color);
+  background: var(--bg-secondary);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* Footer Sections */
+.cofat-footer-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.cofat-footer-heading {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: var(--text-color);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+.cofat-footer-heading-icon {
+  font-size: 1rem;
+  color: var(--secondary-color);
+}
+
+/* Lists */
+.cofat-footer-contact-list,
+.cofat-footer-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cofat-footer-contact-item,
+.cofat-footer-link {
+  color: var(--text-color-muted);
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cofat-footer-contact-item {
+  align-items: flex-start;
+}
+
+.cofat-footer-contact-icon {
+  font-size: 0.875rem;
+  min-width: 16px;
+  color: var(--secondary-color);
+  margin-top: 0.125rem;
+  transition: color var(--transition-fast);
+}
+
+.cofat-footer-contact-item:hover .cofat-footer-contact-icon {
+  color: var(--primary-color);
+}
+
+.cofat-footer-contact-content {
+  flex: 1;
+}
+
+.cofat-footer-contact-link {
+  color: var(--text-color-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.cofat-footer-contact-link:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.cofat-footer-contact-text {
+  color: var(--text-color-muted);
+}
+
+.cofat-hours-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.125rem;
+}
+
+.cofat-hours-detail {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-color-muted);
+}
+
+.cofat-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.cofat-footer-link:hover {
+  color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+.cofat-footer-link svg {
+  font-size: 0.875rem;
+  min-width: 16px;
+  color: var(--secondary-color);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cofat-footer-link:hover svg {
+  color: var(--primary-color);
+  transform: scale(1.2);
+}
+
+/* Copyright Section */
+.cofat-footer-copyright {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-color-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.cofat-footer-copyright-text {
+  margin: 0 0 0.75rem 0;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.cofat-footer-developer {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.9;
+}
+
+.cofat-footer-developer-link {
+  color: var(--text-color-muted);
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 0.25rem;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.cofat-footer-developer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.cofat-footer-developer-link:hover {
+  color: var(--primary-color);
+}
+
+.cofat-footer-developer-link:hover::after {
+  width: 100%;
+}
+
+.cofat-footer-developer strong a {
+  color: var(--secondary-color);
+}
+
+.cofat-footer-developer strong a:hover {
+  color: var(--primary-color);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .cofat-footer {
+    margin: 12px 20px;
+  }
+  
+  .cofat-footer-container {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .cofat-footer-grid {
+    gap: 2rem;
+  }
+  
+  .cofat-footer-title-main {
+    font-size: 1.6rem;
+  }
+  
+  .cofat-footer-title-sub {
+    font-size: 0.85rem;
+  }
+  
+  .cofat-footer-tagline {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .cofat-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  
+  .cofat-footer-brand {
+    grid-column: 1 / -1;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .cofat-footer-logo {
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .cofat-footer-logo-text {
+    align-items: center;
+  }
+  
+  .cofat-footer-container {
+    padding: 2.25rem 1.5rem;
+  }
+  
+  .cofat-footer-title-main {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-footer-social {
+    justify-content: center;
+  }
+  
+  .cofat-footer-quality-badge {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .cofat-footer {
+    margin: 12px 20px;
+    border-radius: var(--radius-md);
+  }
+  
+  .cofat-footer-container {
+    padding: 2rem 1.25rem;
+  }
+  
+  .cofat-footer-grid {
+    gap: 2rem;
+  }
+  
+  .cofat-footer-logo-icon {
+    height: 45px;
+  }
+  
+  .cofat-footer-title-main {
+    font-size: 1.625rem;
+  }
+  
+  .cofat-footer-social-link {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-footer {
+    margin: 10px 15px;
+    border-radius: var(--radius-sm);
+  }
+  
+  .cofat-footer-container {
+    padding: 1.75rem 1rem;
+  }
+  
+  .cofat-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .cofat-footer-logo-icon {
+    height: 40px;
+  }
+  
+  .cofat-footer-title-main {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-footer-social-link {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .cofat-footer-heading {
+    font-size: 1rem;
+  }
+  
+  .cofat-footer-copyright {
+    padding-top: 1.75rem;
+  }
+  
+  .cofat-footer-copyright-text {
+    font-size: 0.85rem;
+  }
+  
+  .cofat-footer-developer {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cofat-footer {
+    margin: 8px 10px;
+    border-radius: 8px;
+  }
+  
+  .cofat-footer-container {
+    padding: 1.5rem 0.875rem;
+  }
+  
+  .cofat-footer-grid {
+    gap: 2rem;
+  }
+  
+  .cofat-footer-logo-icon {
+    height: 35px;
+  }
+  
+  .cofat-footer-title-main {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-footer-social-link {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+  
+  .cofat-footer-heading {
+    font-size: 0.9375rem;
+  }
+  
+  .cofat-footer-copyright {
+    padding-top: 1.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .cofat-footer-developer {
+    font-size: 0.7rem;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (pointer: coarse) {
+  .cofat-footer-social-link,
+  .cofat-footer-link,
+  .cofat-footer-contact-link,
+  .cofat-footer-developer-link {
+    min-height: 44px;
+    padding: 0.5rem;
+  }
+  
+  .cofat-footer-social-link:hover,
+  .cofat-footer-link:hover,
+  .cofat-footer-quality-badge:hover {
+    transform: none;
+  }
+}

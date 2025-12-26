@@ -1,0 +1,1015 @@
+/* About Page Base Styles - Scoped to About component */
+.cofat-about-page {
+  color: var(--text-color);
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.cofat-about-hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+  position: relative;
+}
+
+.cofat-about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--hero-bg-color);
+  z-index: var(--z-below);
+}
+
+.cofat-about-hero-content {
+  position: relative;
+  z-index: var(--z-above);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  text-align: center;
+}
+
+.cofat-about-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--glass-bg);
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--glass-border);
+  margin-bottom: var(--spacing-xl);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  transition: all var(--transition-normal);
+}
+
+.cofat-about-hero-badge:hover {
+  background: var(--card-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-about-hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-about-hero-subtitle {
+  font-size: 1.375rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.cofat-about-hero-scroll {
+  position: absolute;
+  bottom: var(--spacing-xl);
+  color: var(--text-color);
+  font-size: 1.75rem;
+  animation: cofat-bounce 1.5s infinite;
+  cursor: pointer;
+  z-index: var(--z-above);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes cofat-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Section Titles */
+.cofat-about-section-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.cofat-about-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.cofat-about-section-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: var(--spacing-lg) auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+/* Company Overview */
+.cofat-about-overview {
+  background-color: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-image-container {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 40px var(--shadow-color);
+  transition: transform var(--transition-normal);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.cofat-about-image-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px var(--shadow-color-medium);
+}
+
+.cofat-about-image-container img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.cofat-about-image-container:hover img {
+  transform: scale(1.05);
+}
+
+.cofat-about-stats {
+  margin-top: var(--spacing-2xl);
+}
+
+.cofat-about-stat-item {
+  padding: var(--spacing-xl);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-normal);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-about-stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-about-stat-item:hover::before {
+  left: 100%;
+}
+
+.cofat-about-stat-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 40px var(--shadow-color-medium);
+  transform: translateY(-5px);
+}
+
+.cofat-about-stat-icon {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: var(--spacing-md);
+  transition: color var(--transition-normal);
+}
+
+.cofat-about-stat-item:hover .cofat-about-stat-icon {
+  color: var(--secondary-color);
+}
+
+.cofat-about-stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  transition: color var(--transition-normal);
+}
+
+.cofat-about-stat-item:hover .cofat-about-stat-number {
+  color: var(--accent-color);
+}
+
+.cofat-about-stat-label {
+  font-size: 0.95rem;
+  color: var(--text-color-muted);
+  font-weight: 500;
+}
+
+/* Core Values */
+.cofat-about-values {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-value-card {
+  background: var(--card-bg);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  height: 100%;
+  transition: all var(--transition-normal);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-about-value-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-about-value-card:hover::after {
+  left: 100%;
+}
+
+.cofat-about-value-card:hover {
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+  transform: translateY(-8px);
+}
+
+.cofat-about-value-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--btn-bg-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xl);
+  font-size: 2rem;
+  color: var(--btn-text-color);
+  transition: all var(--transition-normal);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-about-value-card:hover .cofat-about-value-icon {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-about-value-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-about-value-card p {
+  color: var(--text-color-muted);
+  line-height: 1.6;
+  margin: 0;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* Manufacturing Excellence */
+.cofat-about-manufacturing {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-features {
+  list-style: none;
+  padding: 0;
+}
+
+.cofat-about-features li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.cofat-about-features li:hover {
+  background: var(--bg-secondary);
+  border-color: var(--primary-color);
+  transform: translateX(8px);
+}
+
+.cofat-about-feature-check {
+  color: var(--success-color);
+  font-size: 1.375rem;
+  margin-right: var(--spacing-lg);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  transition: transform var(--transition-fast);
+}
+
+.cofat-about-features li:hover .cofat-about-feature-check {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.cofat-about-manufacturing-image {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 40px var(--shadow-color);
+  transition: all var(--transition-normal);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.cofat-about-manufacturing-image:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px var(--shadow-color-medium);
+}
+
+.cofat-about-manufacturing-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.cofat-about-manufacturing-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Gallery */
+.cofat-about-gallery {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-gallery-item {
+  cursor: pointer;
+  position: relative;
+}
+
+.cofat-about-gallery-image {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow-color);
+  transition: all var(--transition-normal);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.cofat-about-gallery-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7));
+  z-index: var(--z-base);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.cofat-about-gallery-image:hover::before {
+  opacity: 1;
+}
+
+.cofat-about-gallery-image:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+}
+
+.cofat-about-gallery-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.cofat-about-gallery-item:hover .cofat-about-gallery-image img {
+  transform: scale(1.1);
+}
+
+.cofat-about-gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: var(--text-color-inverse);
+  padding: var(--spacing-xl);
+  font-weight: 600;
+  font-size: 1.25rem;
+  z-index: var(--z-above);
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.cofat-about-gallery-item:hover .cofat-about-gallery-caption {
+  transform: translateY(0);
+}
+
+/* Clients */
+.cofat-about-clients {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-client-logo {
+  padding: var(--spacing-xl);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  transition: all var(--transition-normal);
+  box-shadow: 0 4px 20px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cofat-about-client-logo:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 40px var(--shadow-color-medium);
+  transform: translateY(-5px);
+}
+
+.cofat-about-client-img {
+  max-height: 70px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(1);
+  opacity: 0.8;
+  transition: all var(--transition-normal);
+}
+
+.cofat-about-client-logo:hover .cofat-about-client-img {
+  filter: grayscale(0%) brightness(1.2);
+  opacity: 1;
+}
+
+/* Testimonials */
+.cofat-about-testimonials {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-about-testimonials .cofat-about-section-title {
+  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+.cofat-about-testimonials .cofat-about-section-subtitle {
+  color: var(--text-color-muted);
+  margin-bottom: var(--spacing-2xl);
+}
+
+
+
+.cofat-about-testimonial-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-2xl);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  transition: all var(--transition-normal);
+  margin: 0 var(--spacing-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cofat-about-testimonial-card:hover {
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+  transform: translateY(-5px);
+}
+
+.cofat-about-testimonial-image-container {
+  display: inline-block;
+  position: relative;
+}
+
+.cofat-about-testimonial-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-about-quote-icon {
+  font-size: 1.75rem;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.9;
+}
+
+.cofat-about-testimonial-quote {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  font-style: italic;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  padding-left: var(--spacing-lg);
+  border-left: 3px solid var(--accent-color);
+}
+
+.cofat-about-client-info {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+.cofat-about-client-info h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.cofat-about-client-info p {
+  color: var(--text-color-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Carousel Controls */
+.cofat-about-carousel-prev,
+.cofat-about-carousel-next {
+  width: 50px;
+  height: 50px;
+  background: var(--card-bg);
+  border-radius: var(--radius-full);
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.9;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.cofat-about-carousel-prev:hover,
+.cofat-about-carousel-next:hover {
+  opacity: 1;
+  background: var(--btn-bg-primary);
+  border-color: var(--primary-color);
+  color: var(--btn-text-color);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.cofat-about-carousel-prev {
+  left: -70px;
+}
+
+.cofat-about-carousel-next {
+  right: -70px;
+}
+
+/* CTA Section */
+.cofat-about-cta {
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+}
+
+.cofat-about-cta-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-3xl);
+  background: var(--glass-bg);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.cofat-about-cta h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-about-cta-lead {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-2xl);
+  line-height: 1.6;
+}
+
+.cofat-about-cta-buttons {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* About buttons - Updated to match App.css system */
+.cofat-about-page .cofat-about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-about-page .cofat-about-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cofat-about-page .cofat-about-btn:hover::after {
+  left: 100%;
+}
+
+.cofat-about-page .cofat-about-btn-primary {
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-color) !important;
+  border: none;
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-about-page .cofat-about-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--shadow-color-medium);
+  filter: brightness(1.1);
+}
+
+.cofat-about-page .cofat-about-btn-secondary {
+  background: var(--btn-bg-secondary);
+  color: var(--btn-text-secondary) !important;
+  border: 2px solid var(--btn-border-color);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.cofat-about-page .cofat-about-btn-secondary:hover {
+  background: var(--border-color);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .cofat-about-hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .cofat-about-carousel-prev {
+    left: -40px;
+  }
+  
+  .cofat-about-carousel-next {
+    right: -40px;
+  }
+  
+  .cofat-about-cta-content {
+    padding: var(--spacing-2xl);
+  }
+  
+  .cofat-about-cta h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .cofat-about-hero-title {
+    font-size: 3rem;
+  }
+  
+  .cofat-about-section-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-about-stat-number {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-about-value-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-about-carousel-prev,
+  .cofat-about-carousel-next {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .cofat-about-carousel-prev {
+    left: -30px;
+  }
+  
+  .cofat-about-carousel-next {
+    right: -30px;
+  }
+  
+  .cofat-about-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-about-cta h2 {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-about-cta-lead {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-about-gallery-image img {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cofat-about-hero {
+    min-height: 70vh;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .cofat-about-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-about-hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-about-section-title {
+    font-size: 2.25rem;
+    text-align: center;
+  }
+  
+  .cofat-about-section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .cofat-about-section-subtitle {
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  
+  .cofat-about-image-container,
+  .cofat-about-manufacturing-image {
+    margin-top: var(--spacing-xl);
+  }
+  
+  .cofat-about-gallery-image img {
+    height: 220px;
+  }
+  
+  .cofat-about-client-logo {
+    height: 100px;
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-about-client-img {
+    max-height: 50px;
+  }
+  
+  .cofat-about-testimonial-card {
+    padding: var(--spacing-xl);
+    margin: 0;
+  }
+  
+  .cofat-about-carousel-prev,
+  .cofat-about-carousel-next {
+    display: none;
+  }
+  
+  .cofat-about-testimonial-img {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .cofat-about-quote-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-about-testimonial-quote {
+    font-size: 1.0625rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-about-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-about-cta h2 {
+    font-size: 2rem;
+  }
+  
+  .cofat-about-cta-lead {
+    font-size: 1.0625rem;
+  }
+  
+  .cofat-about-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-about-page .cofat-about-btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-about-hero-title {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-about-hero-badge {
+    font-size: 0.8rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  
+  .cofat-about-stat-item {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-about-stat-number {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-about-value-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+  
+  .cofat-about-value-card h3 {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-about-gallery-caption {
+    padding: var(--spacing-lg);
+    font-size: 1.125rem;
+  }
+  
+  .cofat-about-client-logo {
+    height: 90px;
+    padding: var(--spacing-md);
+  }
+  
+  .cofat-about-client-img {
+    max-height: 45px;
+  }
+  
+  .cofat-about-testimonial-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-about-testimonial-quote {
+    font-size: 1rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-about-quote-icon {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-about-cta-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-about-cta h2 {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-about-cta-lead {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .cofat-about-page .cofat-about-btn {
+    min-height: 52px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 0.95rem;
+  }
+}
+
+/* Dark Theme Adjustments */
+.dark-theme .cofat-about-client-img {
+  filter: grayscale(100%) brightness(1.3);
+}
+
+.dark-theme .cofat-about-client-logo:hover .cofat-about-client-img {
+  filter: grayscale(0%) brightness(1.5);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .cofat-about-hero-scroll,
+  .cofat-about-image-container,
+  .cofat-about-gallery-item,
+  .cofat-about-client-logo,
+  .cofat-about-value-card,
+  .cofat-about-testimonial-card,
+  .cofat-about-btn,
+  .cofat-about-stat-item,
+  .cofat-about-manufacturing-image,
+  .cofat-about-gallery-image,
+  .cofat-about-features li,
+  .cofat-about-carousel-prev,
+  .cofat-about-carousel-next {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .cofat-about-page .cofat-about-btn::after,
+  .cofat-about-stat-item::before,
+  .cofat-about-value-card::after {
+    display: none;
+  }
+  
+  .cofat-about-gallery-caption {
+    transform: translateY(0);
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .cofat-about-gallery-caption {
+    transform: translateY(0);
+  }
+  
+  .cofat-about-page .cofat-about-btn::after,
+  .cofat-about-stat-item::before,
+  .cofat-about-value-card::after {
+    display: none;
+  }
+}

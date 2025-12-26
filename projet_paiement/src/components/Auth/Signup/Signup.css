@@ -1,0 +1,299 @@
+/* SignUp.css */
+.signup-container {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.dark-theme .signup-container {
+  background: #000000;
+}
+
+.signup-card {
+  background: white;
+  border-radius: 40px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.dark-theme .signup-card {
+  background: #2d2d2d;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.signup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dark-theme .logo {
+  color: #fff;
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  background: #000;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.dark-theme .logo-icon {
+  background: #fff;
+  color: #000;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.signup-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 0.5rem;
+}
+
+.dark-theme .signup-title {
+  color: #fff;
+}
+
+.signup-subtitle {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.dark-theme .signup-subtitle {
+  color: #ccc;
+}
+
+/* Form */
+.signup-form {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-group-half {
+  flex: 1;
+}
+
+.form-label {
+  display: block;
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.dark-theme .form-label {
+  color: #fff;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  background: white;
+  color: #000;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.dark-theme .form-input {
+  background: #2d2d2d;
+  border-color: #555;
+  color: #fff;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #000;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .form-input:focus {
+  border-color: #fff;
+  background: #2d2d2d;
+}
+
+.form-input.error {
+  border-color: #dc3545;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* Sign Up Button */
+.signup-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dark-theme .signup-button {
+  background: #fff;
+  color: #000;
+}
+
+.signup-button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.dark-theme .divider {
+  color: #ccc;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e1e5e9;
+}
+
+.dark-theme .divider::before {
+  background: #555;
+}
+
+.divider span {
+  background: white;
+  padding: 0 1rem;
+  position: relative;
+}
+
+.dark-theme .divider span {
+  background: #2d2d2d;
+}
+
+/* Footer */
+.signup-footer {
+  text-align: center;
+}
+
+.signup-footer p {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.dark-theme .signup-footer p {
+  color: #ccc;
+}
+
+.toggle-link {
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+.dark-theme .toggle-link {
+  color: #fff;
+}
+
+.toggle-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 2rem;
+    max-width: 350px;
+    border-radius: 30px;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .signup-title {
+    font-size: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group-half {
+    flex: none;
+  }
+}

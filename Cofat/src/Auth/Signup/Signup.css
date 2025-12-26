@@ -1,0 +1,302 @@
+/* Signup Modal Specific Styles */
+.cofat-signup-modal {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 700px; /* Reduced from 800px for better form layout */
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 60px var(--shadow-color);
+  position: relative;
+  backdrop-filter: blur(10px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cofat-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cofat-form-row {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.cofat-form-group.half {
+  flex: 1;
+  min-width: 0; /* Prevents flex item from overflowing */
+}
+
+.cofat-form-group.full {
+  flex: 1;
+  width: 100%;
+}
+
+.cofat-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cofat-form-group label {
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.cofat-form-group input {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cofat-form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+}
+
+.cofat-password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cofat-password-input input {
+  padding-right: 3.5rem;
+}
+
+.cofat-password-toggle {
+  position: absolute;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-color-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.cofat-password-toggle:hover {
+  color: var(--primary-color);
+}
+
+.cofat-password-hints {
+  margin-top: 0.25rem;
+}
+
+.cofat-password-hint {
+  font-size: 0.85rem;
+  color: var(--text-color-muted);
+  display: block;
+}
+
+.cofat-terms-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0.5rem 0;
+}
+
+.cofat-terms-agreement input {
+  margin-top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.cofat-terms-link {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  display: inline;
+}
+
+.cofat-terms-link:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+.cofat-auth-submit-button {
+  padding: 1rem 2rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cofat-auth-submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+  filter: brightness(1.1);
+}
+
+.cofat-auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1rem 0;
+  color: var(--text-color-muted);
+  font-size: 0.95rem;
+}
+
+.cofat-auth-divider::before,
+.cofat-auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cofat-auth-divider span {
+  padding: 0 1rem;
+}
+
+.cofat-auth-switch-button {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  display: inline;
+  font-size: inherit;
+}
+
+.cofat-auth-switch-button:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+.cofat-auth-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cofat-auth-modal-header h2 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.cofat-auth-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-color-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 1.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.cofat-auth-modal-close:hover {
+  color: var(--primary-color);
+  background: rgba(100, 255, 218, 0.1);
+}
+
+.cofat-auth-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/* Scrollbar for Signup Modal */
+.cofat-signup-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cofat-signup-modal::-webkit-scrollbar-track {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.cofat-signup-modal::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.cofat-signup-modal::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-color);
+}
+
+/* Responsive Design for Signup Modal */
+@media (max-width: 768px) {
+  .cofat-signup-modal {
+    max-width: 95%;
+    padding: 2rem;
+    margin: 1rem;
+  }
+  
+  .cofat-form-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .cofat-form-group.half {
+    width: 100%;
+  }
+  
+  .cofat-terms-agreement {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-signup-modal {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+  
+  .cofat-auth-modal-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-form-group input {
+    padding: 0.875rem 1rem;
+  }
+}

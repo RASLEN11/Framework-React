@@ -1,0 +1,753 @@
+/* Products Page Base Styles - Scoped to Products component */
+.cofat-products-page {
+  color: var(--text-color);
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.cofat-products-hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+  position: relative;
+}
+
+.cofat-products-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--hero-bg-color);
+  z-index: var(--z-below);
+}
+
+.cofat-products-hero-content {
+  position: relative;
+  z-index: var(--z-above);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  text-align: center;
+}
+
+.cofat-products-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--glass-bg);
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--glass-border);
+  margin-bottom: var(--spacing-xl);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  transition: all var(--transition-normal);
+}
+
+.cofat-products-hero-badge:hover {
+  background: var(--card-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-products-hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-products-hero-subtitle {
+  font-size: 1.375rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.cofat-products-hero-actions {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.cofat-products-hero-scroll {
+  position: absolute;
+  bottom: var(--spacing-xl);
+  color: var(--text-color);
+  font-size: 1.75rem;
+  animation: cofat-bounce 1.5s infinite;
+  cursor: pointer;
+  z-index: var(--z-above);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes cofat-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Section Titles */
+.cofat-products-section-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.cofat-products-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.text-center .cofat-products-section-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cofat-products-section-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: var(--spacing-lg) auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+/* Stats Section */
+.cofat-products-stats {
+  background-color: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-products-stat-card {
+  padding: var(--spacing-xl);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-normal);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.cofat-products-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-products-stat-card:hover::before {
+  left: 100%;
+}
+
+.cofat-products-stat-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 40px var(--shadow-color-medium);
+  transform: translateY(-5px);
+}
+
+.cofat-products-stat-icon {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: var(--spacing-md);
+  transition: color var(--transition-normal);
+}
+
+.cofat-products-stat-card:hover .cofat-products-stat-icon {
+  color: var(--secondary-color);
+}
+
+.cofat-products-stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  transition: color var(--transition-normal);
+}
+
+.cofat-products-stat-card:hover .cofat-products-stat-number {
+  color: var(--accent-color);
+}
+
+.cofat-products-stat-label {
+  font-size: 0.95rem;
+  color: var(--text-color-muted);
+  font-weight: 500;
+}
+
+/* Categories Section */
+.cofat-products-categories {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-products-category-card {
+  background: var(--card-bg);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  height: 100%;
+  transition: all var(--transition-normal);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-products-category-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-products-category-card:hover::after {
+  left: 100%;
+}
+
+.cofat-products-category-card:hover {
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+  transform: translateY(-8px);
+}
+
+.cofat-products-category-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--btn-bg-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xl);
+  font-size: 2rem;
+  color: var(--btn-text-color);
+  transition: all var(--transition-normal);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-products-category-card:hover .cofat-products-category-icon {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-products-category-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-products-category-card p {
+  color: var(--text-color-muted);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* Product Cards */
+.cofat-products-featured {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-products-product-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  height: 100%;
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.cofat-products-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.05), transparent);
+  transition: left 0.6s ease;
+  z-index: var(--z-base);
+}
+
+.cofat-products-product-card:hover::before {
+  left: 100%;
+}
+
+.cofat-products-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+}
+
+.cofat-products-product-image {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cofat-products-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.cofat-products-product-card:hover .cofat-products-product-image img {
+  transform: scale(1.05);
+}
+
+.cofat-products-product-body {
+  padding: var(--spacing-xl);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-products-product-body h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.cofat-products-product-description {
+  color: var(--text-color-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+}
+
+.cofat-products-product-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+.cofat-products-product-specs li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.cofat-products-spec-check {
+  color: var(--success-color);
+  font-size: 1rem;
+  margin-right: var(--spacing-sm);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+
+/* CTA Section */
+.cofat-products-cta {
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+}
+
+.cofat-products-cta-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-3xl);
+  background: var(--glass-bg);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.cofat-products-cta h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-products-cta-lead {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-2xl);
+  line-height: 1.6;
+}
+
+.cofat-products-cta-buttons {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Products buttons - Updated to match App.css system */
+.cofat-products-page .cofat-products-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cofat-products-page .cofat-products-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cofat-products-page .cofat-products-btn:hover::after {
+  left: 100%;
+}
+
+.cofat-products-page .cofat-products-btn-primary {
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-color) !important;
+  border: none;
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-products-page .cofat-products-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--shadow-color-medium);
+  filter: brightness(1.1);
+}
+
+.cofat-products-page .cofat-products-btn-secondary {
+  background: var(--btn-bg-secondary);
+  color: var(--btn-text-secondary) !important;
+  border: 2px solid var(--btn-border-color);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.cofat-products-page .cofat-products-btn-secondary:hover {
+  background: var(--border-color);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.cofat-products-page .cofat-products-btn-light {
+  background: var(--bg-secondary);
+  color: var(--text-color) !important;
+  border: 2px solid var(--btn-border-color);
+}
+
+.cofat-products-page .cofat-products-btn-light:hover {
+  background: var(--border-color);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .cofat-products-hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .cofat-products-cta-content {
+    padding: var(--spacing-2xl);
+  }
+  
+  .cofat-products-cta h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .cofat-products-hero-title {
+    font-size: 3rem;
+  }
+  
+  .cofat-products-section-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-products-stat-number {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-products-category-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-products-product-image {
+    height: 180px;
+  }
+  
+  .cofat-products-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-products-cta h2 {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-products-cta-lead {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cofat-products-hero {
+    min-height: 70vh;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .cofat-products-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-products-hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-products-hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-products-page .cofat-products-btn {
+    min-width: 250px;
+  }
+  
+  .cofat-products-section-title {
+    font-size: 2.25rem;
+    text-align: center;
+  }
+  
+  .cofat-products-section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .cofat-products-section-subtitle {
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  
+  .cofat-products-product-image {
+    height: 160px;
+  }
+  
+  .cofat-products-testimonial-card {
+    padding: var(--spacing-xl);
+    margin: 0;
+  }
+  
+  .cofat-products-testimonial-img {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .cofat-products-quote-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-products-testimonial-quote {
+    font-size: 1.0625rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-products-cta-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-products-cta h2 {
+    font-size: 2rem;
+  }
+  
+  .cofat-products-cta-lead {
+    font-size: 1.0625rem;
+  }
+  
+  .cofat-products-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-products-page .cofat-products-btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-products-hero-title {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-products-hero-badge {
+    font-size: 0.8rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  
+  .cofat-products-stat-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-products-stat-number {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-products-category-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+  
+  .cofat-products-category-card h3 {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-products-product-image {
+    height: 150px;
+  }
+  
+  .cofat-products-product-body {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-products-product-body h3 {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-products-testimonial-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-products-testimonial-quote {
+    font-size: 1rem;
+    padding-left: var(--spacing-md);
+  }
+  
+  .cofat-products-quote-icon {
+    font-size: 1.375rem;
+  }
+  
+  .cofat-products-cta-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-products-cta h2 {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-products-cta-lead {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .cofat-products-page .cofat-products-btn {
+    min-height: 52px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 0.95rem;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .cofat-products-hero-scroll,
+  .cofat-products-stat-card,
+  .cofat-products-category-card,
+  .cofat-products-product-card,
+  .cofat-products-testimonial-card,
+  .cofat-products-page .cofat-products-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .cofat-products-page .cofat-products-btn::after,
+  .cofat-products-stat-card::before,
+  .cofat-products-category-card::after,
+  .cofat-products-product-card::before {
+    display: none;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .cofat-products-page .cofat-products-btn::after,
+  .cofat-products-stat-card::before,
+  .cofat-products-category-card::after,
+  .cofat-products-product-card::before {
+    display: none;
+  }
+}

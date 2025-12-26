@@ -1,0 +1,731 @@
+/* Stats Page Base Styles - Scoped to Stats component */
+.cofat-stats-page {
+  color: var(--text-color);
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Hero Section */
+.cofat-stats-hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-3xl) 0;
+  background: var(--bg-color);
+  position: relative;
+}
+
+.cofat-stats-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--hero-bg-color);
+  z-index: var(--z-below);
+}
+
+.cofat-stats-hero-content {
+  position: relative;
+  z-index: var(--z-above);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  text-align: center;
+}
+
+.cofat-stats-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--glass-bg);
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--glass-border);
+  margin-bottom: var(--spacing-xl);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px var(--shadow-color);
+  transition: all var(--transition-normal);
+}
+
+.cofat-stats-hero-badge:hover {
+  background: var(--card-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-color-medium);
+}
+
+.cofat-stats-hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+}
+
+.cofat-stats-hero-subtitle {
+  font-size: 1.375rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.cofat-stats-hero-scroll {
+  position: absolute;
+  bottom: var(--spacing-xl);
+  color: var(--text-color);
+  font-size: 1.75rem;
+  animation: cofat-bounce 1.5s infinite;
+  cursor: pointer;
+  z-index: var(--z-above);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes cofat-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Section Titles */
+.cofat-stats-section-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.cofat-stats-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.text-center .cofat-stats-section-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cofat-stats-section-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-muted);
+  max-width: 700px;
+  margin: var(--spacing-lg) auto var(--spacing-xl);
+  line-height: 1.6;
+}
+
+/* Stats Sections */
+.cofat-stats-production,
+.cofat-stats-facility,
+.cofat-stats-achievement {
+  background-color: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+.cofat-stats-quality,
+.cofat-stats-workforce {
+  background: var(--bg-color);
+  padding: var(--spacing-3xl) 0;
+}
+
+/* Stat Card */
+.cofat-stats-stat-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  transition: all var(--transition-normal);
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.cofat-stats-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-color-rgb), 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.cofat-stats-stat-card:hover::before {
+  left: 100%;
+}
+
+.cofat-stats-stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 60px var(--shadow-color-medium);
+  border-color: var(--primary-color);
+}
+
+/* Card Color Variants */
+.cofat-stats-stat-card-primary { border-top: 4px solid var(--primary-color); }
+.cofat-stats-stat-card-success { border-top: 4px solid var(--success-color); }
+.cofat-stats-stat-card-info { border-top: 4px solid var(--info-color); }
+.cofat-stats-stat-card-warning { border-top: 4px solid var(--warning-color); }
+
+.cofat-stats-stat-icon-container {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-xl);
+  position: relative;
+  animation: cofat-pulse 3s infinite ease-in-out;
+}
+
+.cofat-stats-stat-card-success .cofat-stats-stat-icon-container {
+  background: linear-gradient(135deg, var(--success-color), var(--success-light));
+}
+
+.cofat-stats-stat-card-info .cofat-stats-stat-icon-container {
+  background: linear-gradient(135deg, var(--info-color), var(--info-light));
+}
+
+.cofat-stats-stat-card-warning .cofat-stats-stat-icon-container {
+  background: linear-gradient(135deg, var(--warning-color), var(--warning-light));
+}
+
+@keyframes cofat-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.cofat-stats-stat-icon {
+  font-size: 2rem;
+  color: white;
+}
+
+.cofat-stats-stat-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-md);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-stats-stat-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-stats-stat-card-success .cofat-stats-stat-value { color: var(--success-color); }
+.cofat-stats-stat-card-info .cofat-stats-stat-value { color: var(--info-color); }
+.cofat-stats-stat-card-warning .cofat-stats-stat-value { color: var(--warning-color); }
+
+.cofat-stats-stat-unit {
+  font-size: 0.95rem;
+  color: var(--text-color-muted);
+  margin-bottom: var(--spacing-sm);
+  min-height: 36px;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-stats-stat-description {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.4;
+  min-height: 40px;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* Progress Bar */
+.cofat-stats-stat-progress {
+  position: relative;
+  margin-top: var(--spacing-xl);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.cofat-stats-stat-progress-bar {
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-xs);
+}
+
+.cofat-stats-stat-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.5s ease-out;
+}
+
+.cofat-stats-stat-progress-primary {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.cofat-stats-stat-progress-success {
+  background: linear-gradient(90deg, var(--success-color), var(--success-light));
+}
+
+.cofat-stats-stat-progress-info {
+  background: linear-gradient(90deg, var(--info-color), var(--info-light));
+}
+
+.cofat-stats-stat-progress-warning {
+  background: linear-gradient(90deg, var(--warning-color), var(--warning-light));
+}
+
+.cofat-stats-stat-progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted-color);
+  position: absolute;
+  right: 0;
+  top: -20px;
+}
+
+/* Summary Section */
+.cofat-stats-summary {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--bg-color);
+  color: white;
+}
+
+.cofat-stats-summary-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cofat-stats-summary-content h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  color: white;
+}
+
+.cofat-stats-summary-lead {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 700px;
+  margin: 0 auto var(--spacing-2xl);
+  line-height: 1.6;
+}
+
+.cofat-stats-summary-highlights {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-2xl);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-xl);
+}
+
+.cofat-stats-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  min-width: 180px;
+  transition: all var(--transition-normal);
+}
+
+.cofat-stats-highlight:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.cofat-stats-highlight svg {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: var(--spacing-sm);
+}
+
+.cofat-stats-highlight span {
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .cofat-stats-hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .cofat-stats-section-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-stats-summary-content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-stats-summary-lead {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .cofat-stats-hero-title {
+    font-size: 3rem;
+  }
+  
+  .cofat-stats-section-title {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-stats-stat-value {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-stats-stat-icon-container {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .cofat-stats-stat-icon {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-stats-summary-highlights {
+    gap: var(--spacing-xl);
+  }
+  
+  .cofat-stats-highlight {
+    min-width: 160px;
+  }
+  
+  .cofat-stats-testimonial-card {
+    padding: var(--spacing-xl);
+    margin: 0;
+  }
+  
+  .cofat-stats-testimonial-img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .cofat-stats-quote-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-stats-testimonial-quote {
+    font-size: 1.0625rem;
+  }
+  
+  .cofat-stats-summary-content h2 {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cofat-stats-hero {
+    min-height: 70vh;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .cofat-stats-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .cofat-stats-hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .cofat-stats-section-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .cofat-stats-section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .cofat-stats-section-subtitle {
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  
+  .cofat-stats-stat-icon-container {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .cofat-stats-stat-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cofat-stats-stat-title {
+    font-size: 1.125rem;
+    min-height: 44px;
+  }
+  
+  .cofat-stats-stat-value {
+    font-size: 2.2rem;
+    min-height: 55px;
+  }
+  
+  .cofat-stats-summary-highlights {
+    gap: var(--spacing-lg);
+  }
+  
+  .cofat-stats-highlight {
+    min-width: 140px;
+    padding: var(--spacing-md);
+  }
+  
+  .cofat-stats-highlight svg {
+    font-size: 2rem;
+  }
+  
+  .cofat-stats-summary-content h2 {
+    font-size: 2rem;
+  }
+  
+  .cofat-stats-summary-lead {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .cofat-stats-hero-title {
+    font-size: 2.25rem;
+  }
+  
+  .cofat-stats-hero-badge {
+    font-size: 0.8rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  
+  .cofat-stats-section-title {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-stats-stat-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .cofat-stats-stat-icon-container {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .cofat-stats-stat-icon {
+    font-size: 1.25rem;
+  }
+  
+  .cofat-stats-stat-title {
+    font-size: 1rem;
+    min-height: 40px;
+  }
+  
+  .cofat-stats-stat-value {
+    font-size: 2rem;
+    min-height: 50px;
+  }
+  
+  .cofat-stats-summary-highlights {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .cofat-stats-highlight {
+    width: 100%;
+    max-width: 300px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: var(--spacing-lg);
+  }
+  
+  .cofat-stats-highlight svg {
+    margin-bottom: 0;
+    margin-right: var(--spacing-md);
+    font-size: 1.75rem;
+  }
+  
+  .cofat-stats-summary-content h2 {
+    font-size: 1.75rem;
+  }
+  
+  .cofat-stats-summary-lead {
+    font-size: 1rem;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .cofat-stats-hero-scroll,
+  .cofat-stats-stat-card,
+  .cofat-stats-stat-icon-container,
+  .cofat-stats-stat-progress-fill,
+  .cofat-stats-testimonial-card,
+  .cofat-stats-highlight {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .cofat-stats-stat-card::before {
+    display: none;
+  }
+  
+  .cofat-stats-stat-card:hover {
+    transform: none;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .cofat-stats-stat-card::before,
+  .cofat-stats-testimonial-card::before {
+    display: none;
+  }
+  
+  .cofat-stats-stat-card:hover,
+  .cofat-stats-testimonial-card:hover,
+  .cofat-stats-highlight:hover {
+    transform: none;
+  }
+}
+
+/* Dark Theme Adjustments */
+.dark-theme .cofat-stats-stat-card {
+  background: var(--card-bg);
+}
+
+.dark-theme .cofat-stats-stat-card:hover {
+  background: rgba(100, 255, 218, 0.05);
+}
+
+.dark-theme .cofat-stats-stat-title {
+  color: var(--text-color);
+}
+
+.dark-theme .cofat-stats-stat-unit {
+  color: var(--muted-color);
+}
+
+.dark-theme .cofat-stats-stat-progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Print Styles */
+@media print {
+  .cofat-stats-hero {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .cofat-stats-hero-badge {
+    background: #f0f0f0 !important;
+    color: black !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .cofat-stats-hero-title {
+    color: black;
+  }
+  
+  .cofat-stats-stat-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .cofat-stats-summary {
+    background: white !important;
+    color: black !important;
+    border: 2px solid #ddd;
+  }
+  
+  .cofat-stats-summary-content h2 {
+    color: black;
+  }
+  
+  .cofat-stats-highlight {
+    background: #f8f9fa !important;
+    border: 1px solid #ddd !important;
+    color: black !important;
+  }
+  
+  .cofat-stats-highlight svg {
+    color: black !important;
+  }
+}
+
+/* Accessibility Improvements */
+.cofat-stats-stat-card:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.cofat-stats-hero-scroll:focus {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* Number Formatting for Large Numbers */
+.cofat-stats-counter-number::after {
+  content: attr(data-suffix);
+}
+
+/* Smooth Counter Animation */
+.cofat-stats-counter-number {
+  display: inline-block;
+  transition: all 0.3s ease;
+}

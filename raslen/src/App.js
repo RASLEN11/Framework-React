@@ -1,8 +1,9 @@
-// src/App.js
 import { BrowserRouter as Router } from 'react-router-dom';
 import { ThemeProvider } from './styles/theme';
 import { LanguageProvider } from './styles/LanguageContext';
+import GlobalControls from './components/GlobalControls/GlobalControls';
 import AppRoutes from './AppRoutes';
+import './styles/globals.css';
 import './App.css';
 
 function App() {
@@ -10,7 +11,10 @@ function App() {
     <LanguageProvider>
       <ThemeProvider>
         <Router>
-          <AppRoutes />
+          <div className="App">
+            <GlobalControls />
+            <AppRoutes />
+          </div>
         </Router>
       </ThemeProvider>
     </LanguageProvider>

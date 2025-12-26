@@ -1,0 +1,35 @@
+/* Thème clair (par défaut) */
+.light-theme {
+  --primary-color: #000000; /* Noir */
+  --secondary-color: #000000; /* Noir */
+  --success-color: #000000; /* Noir */
+  --background-color: #ffffff; /* Blanc */
+  --card-bg: #ffffff; /* Blanc */
+  --text-color: #000000; /* Noir */
+  --text-muted: #000000; /* Noir */
+  --border-color: #000000; /* Noir */
+  --input-bg: #000000; /* Blanc */
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Thème sombre */
+.dark-theme {
+  --primary-color: #ffffff; /* Blanc */
+  --secondary-color: #ffffff; /* Blanc */
+  --success-color: #ffffff; /* Blanc */
+  --background-color: #000000; /* Noir */
+  --card-bg: #000000; /* Noir */
+  --text-color: #ffffff; /* Blanc */
+  --text-muted: #ffffff; /* Blanc */
+  --border-color: #ffffff; /* Blanc */
+  --input-bg: #000000; /* Noir */
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Application des variables CSS */
+.app-container {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
